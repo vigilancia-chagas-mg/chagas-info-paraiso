@@ -1,46 +1,316 @@
+Nenhum arquivo escolhido
+Consegue criar um site, com o nome info chagas,
+Nele tem que ter área para cadastro de serviços de vigilância ativa( trabalho diário de campo) área para cadastrar localidades, rg da localidade! Se encontrou barbeiro, se macho, fêmea ou adulto, onde encontrou, Quarto, sala, cozinha ou outros, do mesmo na vigilância passiva (PITS) e o campo do laboratório com numero de amostras na vigilância ativa e passiva também tem que ter o campo para colocar o número de amostras. E o campo de lâminas encaminhadas a funed para revisão. Crie o site e cole o código aqui
+
+
+Abaixo está o site Info Chagas completo, em um único arquivo. Ele funciona direto no navegador, sem servidor, e os dados ficam salvos no próprio computador.
+
+Como usar: copie o código, cole no Bloco de Notas, salve como infochagas.html e abra com dois cliques.
+
+html
+
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Doença de Chagas - São Sebastião do Paraíso</title>
+<title>Info Chagas</title>
 <style>
-body{font-family:Arial,sans-serif;margin:0;background:#f4f6f8;color:#222}
-header{background:#005ea5;color:#fff;padding:24px 16px;text-align:center}
-main{max-width:800px;margin:auto;padding:16px}
-.card{background:#fff;border-radius:12px;padding:18px;margin:14px 0;box-shadow:0 2px 6px #0002}
-h1{margin:0;font-size:26px} h2{color:#005ea5;margin-top:0}
-.alerta{background:#fff3cd;border-left:6px solid #f0ad4e}
-footer{text-align:center;padding:20px;color:#555;font-size:14px}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:Segoe UI,Arial,sans-serif}
+  body{background:#f1f5f4;color:#1f2d2b}
+  header{background:#7a1f1f;color:#fff;padding:16px 24px;display:flex;align-items:center;gap:12px}
+  header h1{font-size:1.6rem}
+  header span{font-size:.9rem;opacity:.85}
+  nav{background:#a83232;display:flex;flex-wrap:wrap}
+  nav button{background:none;border:none;color:#fff;padding:14px 18px;cursor:pointer;font-size:.95rem}
+  nav button.ativo,nav button:hover{background:#5c1414}
+  main{max-width:1100px;margin:20px auto;padding:0 16px}
+  .secao{display:none}.secao.ativa{display:block}
+  .card{background:#fff;border-radius:10px;padding:20px;margin-bottom:20px;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+  h2{color:#7a1f1f;margin-bottom:14px}
+  h3{margin:14px 0 8px;color:#444;font-size:1rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  label{font-size:.85rem;font-weight:600;display:block;margin-bottom:4px}
+  input,select,textarea{width:100%;padding:8px;border:1px solid #ccc;border-radius:6px;font-size:.95rem}
+  .checks{display:flex;flex-wrap:wrap;gap:14px}
+  .checks label{font-weight:normal;display:flex;align-items:center;gap:6px}
+  .checks input{width:auto}
+  .btn{background:#7a1f1f;color:#fff;border:none;padding:10px 20px;border-radius:6px;cursor:pointer;margin-top:14px;font-size:.95rem}
+  .btn:hover{background:#5c1414}
+  .btn.sec{background:#2e6b5e}
+  .del{background:#c0392b;color:#fff;border:none;padding:4px 10px;border-radius:4px;cursor:pointer}
+  table{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:10px}
+  th,td{border:1px solid #ddd;padding:6px;text-align:left}
+  th{background:#f7e3e3}
+  .tabela{overflow-x:auto}
+  .resumo{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+  .box{background:#fff;border-left:6px solid #7a1f1f;padding:16px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+  .box b{font-size:1.8rem;display:block;color:#7a1f1f}
+  .oculto{display:none}
 </style>
 </head>
 <body>
+
 <header>
-<h1>Doença de Chagas</h1>
-<p>Vigilância em Saúde - São Sebastião do Paraíso/MG</p>
+  <h1>🪲 Info Chagas</h1>
+  <span>Sistema de Vigilância Entomológica da Doença de Chagas</span>
 </header>
+
+<nav>
+  <button class="ativo" onclick="abrir('painel',this)">Painel</button>
+  <button onclick="abrir('localidades',this)">Localidades</button>
+  <button onclick="abrir('ativa',this)">Vigilância Ativa</button>
+  <button onclick="abrir('passiva',this)">Vigilância Passiva (PIT)</button>
+  <button onclick="abrir('laboratorio',this)">Laboratório</button>
+</nav>
+
 <main>
-<div class="card">
-<h2>O que é?</h2>
-<p>É uma doença causada pelo parasita <i>Trypanosoma cruzi</i>, transmitida principalmente pelo inseto conhecido como barbeiro.</p>
-</div>
-<div class="card alerta">
-<h2>Achou um barbeiro?</h2>
-<p><b>Não esmague e não pegue com a mão.</b></p>
-<p>Coloque o inseto vivo, com cuidado, em um pote fechado e leve à Vigilância em Saúde ou à unidade de saúde mais próxima.</p>
-</div>
-<div class="card">
-<h2>Como prevenir</h2>
-<p>• Mantenha quintal e galinheiros limpos e afastados da casa<br>
-• Vede frestas em paredes e telhados<br>
-• Não acumule madeira, telhas e entulho perto da casa<br>
-• Use tela nas janelas, quando possível</p>
-</div>
-<div class="card">
-<h2>Sinais de alerta</h2>
-<p>Febre, inchaço no olho ou no local da picada e mal-estar após contato com barbeiro devem ser avaliados na unidade de saúde.</p>
-</div>
+
+<!-- PAINEL -->
+<section id="painel" class="secao ativa">
+  <h2>Painel Geral</h2>
+  <div class="resumo" id="resumo"></div>
+  <div class="card" style="margin-top:20px">
+    <h3>Exportar dados (planilha CSV)</h3>
+    <button class="btn sec" onclick="exportar('localidades')">Localidades</button>
+    <button class="btn sec" onclick="exportar('ativa')">Vigilância Ativa</button>
+    <button class="btn sec" onclick="exportar('passiva')">Vigilância Passiva</button>
+    <button class="btn sec" onclick="exportar('laboratorio')">Laboratório</button>
+  </div>
+</section>
+
+<!-- LOCALIDADES -->
+<section id="localidades" class="secao">
+  <div class="card">
+    <h2>Cadastro de Localidades</h2>
+    <form id="fLocal">
+      <div class="grid">
+        <div><label>Nome da localidade *</label><input name="nome" required></div>
+        <div><label>RG da localidade *</label><input name="rg" required></div>
+        <div><label>Município</label><input name="municipio"></div>
+        <div><label>Zona</label><select name="zona"><option>Rural</option><option>Urbana</option></select></div>
+        <div><label>Nº de imóveis</label><input type="number" name="imoveis" min="0"></div>
+      </div>
+      <button class="btn">Salvar localidade</button>
+    </form>
+  </div>
+  <div class="card"><h2>Localidades cadastradas</h2><div class="tabela" id="tLocal"></div></div>
+</section>
+
+<!-- VIGILÂNCIA ATIVA -->
+<section id="ativa" class="secao">
+  <div class="card">
+    <h2>Vigilância Ativa – Trabalho Diário de Campo</h2>
+    <form id="fAtiva">
+      <div class="grid">
+        <div><label>Data *</label><input type="date" name="data" required></div>
+        <div><label>Agente</label><input name="agente"></div>
+        <div><label>Localidade *</label><select name="localidade" class="selLocal" required></select></div>
+        <div><label>Endereço / Nº do imóvel</label><input name="imovel"></div>
+        <div><label>Morador</label><input name="morador"></div>
+        <div><label>Encontrou barbeiro? *</label>
+          <select name="encontrou" onchange="mostrar(this,'detAtiva')"><option>Não</option><option>Sim</option></select></div>
+      </div>
+      <div id="detAtiva" class="oculto">
+        <h3>Exemplares capturados</h3>
+        <div class="grid">
+          <div><label>Machos</label><input type="number" name="macho" min="0" value="0"></div>
+          <div><label>Fêmeas</label><input type="number" name="femea" min="0" value="0"></div>
+          <div><label>Ninfas</label><input type="number" name="ninfa" min="0" value="0"></div>
+        </div>
+        <h3>Onde encontrou</h3>
+        <div class="checks">
+          <label><input type="checkbox" name="local" value="Quarto">Quarto</label>
+          <label><input type="checkbox" name="local" value="Sala">Sala</label>
+          <label><input type="checkbox" name="local" value="Cozinha">Cozinha</label>
+          <label><input type="checkbox" name="local" value="Peridomicílio">Peridomicílio</label>
+          <label><input type="checkbox" name="local" value="Outros">Outros</label>
+        </div>
+        <div style="margin-top:10px"><label>Outros (especificar)</label><input name="outros"></div>
+      </div>
+      <div style="margin-top:10px"><label>Observações</label><textarea name="obs" rows="2"></textarea></div>
+      <button class="btn">Salvar registro</button>
+    </form>
+  </div>
+  <div class="card"><h2>Registros – Vigilância Ativa</h2><div class="tabela" id="tAtiva"></div></div>
+</section>
+
+<!-- VIGILÂNCIA PASSIVA -->
+<section id="passiva" class="secao">
+  <div class="card">
+    <h2>Vigilância Passiva – PIT (Posto de Informação de Triatomíneos)</h2>
+    <form id="fPassiva">
+      <div class="grid">
+        <div><label>Data de entrega *</label><input type="date" name="data" required></div>
+        <div><label>PIT / Posto</label><input name="pit"></div>
+        <div><label>Localidade *</label><select name="localidade" class="selLocal" required></select></div>
+        <div><label>Morador que entregou</label><input name="morador"></div>
+        <div><label>Endereço</label><input name="imovel"></div>
+        <div><label>Era barbeiro? *</label>
+          <select name="encontrou" onchange="mostrar(this,'detPassiva')"><option>Sim</option><option>Não</option></select></div>
+      </div>
+      <div id="detPassiva">
+        <h3>Exemplares entregues</h3>
+        <div class="grid">
+          <div><label>Machos</label><input type="number" name="macho" min="0" value="0"></div>
+          <div><label>Fêmeas</label><input type="number" name="femea" min="0" value="0"></div>
+          <div><label>Ninfas</label><input type="number" name="ninfa" min="0" value="0"></div>
+        </div>
+        <h3>Onde encontrou</h3>
+        <div class="checks">
+          <label><input type="checkbox" name="local" value="Quarto">Quarto</label>
+          <label><input type="checkbox" name="local" value="Sala">Sala</label>
+          <label><input type="checkbox" name="local" value="Cozinha">Cozinha</label>
+          <label><input type="checkbox" name="local" value="Peridomicílio">Peridomicílio</label>
+          <label><input type="checkbox" name="local" value="Outros">Outros</label>
+        </div>
+        <div style="margin-top:10px"><label>Outros (especificar)</label><input name="outros"></div>
+      </div>
+      <div style="margin-top:10px"><label>Observações</label><textarea name="obs" rows="2"></textarea></div>
+      <button class="btn">Salvar notificação</button>
+    </form>
+  </div>
+  <div class="card"><h2>Registros – Vigilância Passiva</h2><div class="tabela" id="tPassiva"></div></div>
+</section>
+
+<!-- LABORATÓRIO -->
+<section id="laboratorio" class="secao">
+  <div class="card">
+    <h2>Laboratório</h2>
+    <form id="fLab">
+      <div class="grid">
+        <div><label>Data *</label><input type="date" name="data" required></div>
+        <div><label>Laboratorista</label><input name="responsavel"></div>
+        <div><label>Localidade</label><select name="localidade" class="selLocal"></select></div>
+        <div><label>Tipo de vigilância *</label><select name="tipo"><option>Ativa</option><option>Passiva (PIT)</option></select></div>
+        <div><label>Nº de amostras recebidas *</label><input type="number" name="amostras" min="0" required></div>
+        <div><label>Nº de amostras examinadas</label><input type="number" name="examinadas" min="0" value="0"></div>
+        <div><label>Positivas para T. cruzi</label><input type="number" name="positivas" min="0" value="0"></div>
+        <div><label>Lâminas enviadas à FUNED (revisão)</label><input type="number" name="laminas" min="0" value="0"></div>
+        <div><label>Data de envio à FUNED</label><input type="date" name="dataFuned"></div>
+      </div>
+      <div style="margin-top:10px"><label>Observações</label><textarea name="obs" rows="2"></textarea></div>
+      <button class="btn">Salvar exame</button>
+    </form>
+  </div>
+  <div class="card"><h2>Registros – Laboratório</h2><div class="tabela" id="tLab"></div></div>
+</section>
+
 </main>
-<footer>Prefeitura Municipal - Vigilância em Saúde</footer>
+
+<script>
+const db = {
+  get: k => JSON.parse(localStorage.getItem('ic_'+k) || '[]'),
+  set: (k,v) => localStorage.setItem('ic_'+k, JSON.stringify(v))
+};
+
+function abrir(id, btn){
+  document.querySelectorAll('.secao').forEach(s=>s.classList.remove('ativa'));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('ativo'));
+  document.getElementById(id).classList.add('ativa'); btn.classList.add('ativo');
+}
+function mostrar(sel, id){ document.getElementById(id).classList.toggle('oculto', sel.value!=='Sim'); }
+
+function lerForm(form){
+  const d = {id: Date.now()}, fd = new FormData(form);
+  for (const [k,v] of fd.entries()){
+    if (k==='local') d.local = (d.local ? d.local+', ' : '') + v; else d[k]=v;
+  }
+  return d;
+}
+
+function salvar(formId, chave, depois){
+  const f = document.getElementById(formId);
+  f.addEventListener('submit', e=>{
+    e.preventDefault();
+    const d = lerForm(f);
+    if (chave==='localidades' && db.get('localidades').some(l=>l.rg===d.rg)){ alert('Já existe localidade com este RG.'); return; }
+    const lista = db.get(chave); lista.push(d); db.set(chave, lista);
+    f.reset(); if(depois) depois(); atualizar(); alert('Salvo com sucesso!');
+  });
+}
+
+function remover(chave, id){
+  if(!confirm('Excluir este registro?')) return;
+  db.set(chave, db.get(chave).filter(x=>x.id!==id)); atualizar();
+}
+
+const colunas = {
+  localidades: [['rg','RG'],['nome','Localidade'],['municipio','Município'],['zona','Zona'],['imoveis','Imóveis']],
+  ativa: [['data','Data'],['agente','Agente'],['localidade','Localidade'],['imovel','Imóvel'],['encontrou','Barbeiro'],['macho','Machos'],['femea','Fêmeas'],['ninfa','Ninfas'],['local','Onde'],['outros','Outros']],
+  passiva: [['data','Data'],['pit','PIT'],['localidade','Localidade'],['morador','Morador'],['encontrou','Barbeiro'],['macho','Machos'],['femea','Fêmeas'],['ninfa','Ninfas'],['local','Onde'],['outros','Outros']],
+  laboratorio: [['data','Data'],['tipo','Vigilância'],['localidade','Localidade'],['amostras','Amostras'],['examinadas','Examinadas'],['positivas','Positivas'],['laminas','Lâminas FUNED'],['dataFuned','Envio FUNED']]
+};
+
+function tabela(chave, alvo){
+  const lista = db.get(chave), cols = colunas[chave];
+  if(!lista.length){ document.getElementById(alvo).innerHTML='<p>Nenhum registro.</p>'; return; }
+  let h = '<table><tr>'+cols.map(c=>`<th>${c[1]}</th>`).join('')+'<th></th></tr>';
+  lista.slice().reverse().forEach(r=>{
+    h += '<tr>'+cols.map(c=>`<td>${r[c[0]] ?? ''}</td>`).join('')+
+         `<td><button class="del" onclick="remover('${chave}',${r.id})">Excluir</button></td></tr>`;
+  });
+  document.getElementById(alvo).innerHTML = h+'</table>';
+}
+
+function carregarLocalidades(){
+  const ops = '<option value="">Selecione...</option>' +
+    db.get('localidades').map(l=>`<option value="${l.rg} - ${l.nome}">${l.rg} - ${l.nome}</option>`).join('');
+  document.querySelectorAll('.selLocal').forEach(s=>s.innerHTML=ops);
+}
+
+const soma = (lista, campo) => lista.reduce((t,r)=>t+(+r[campo]||0),0);
+
+function atualizar(){
+  carregarLocalidades();
+  tabela('localidades','tLocal'); tabela('ativa','tAtiva'); tabela('passiva','tPassiva'); tabela('laboratorio','tLab');
+  const a=db.get('ativa'), p=db.get('passiva'), l=db.get('laboratorio');
+  const pos = a.filter(r=>r.encontrou==='Sim').length;
+  const itens = [
+    ['Localidades', db.get('localidades').length],
+    ['Imóveis visitados (ativa)', a.length],
+    ['Imóveis positivos (ativa)', pos],
+    ['Notificações PIT', p.length],
+    ['Barbeiros capturados', soma(a,'macho')+soma(a,'femea')+soma(a,'ninfa')+soma(p,'macho')+soma(p,'femea')+soma(p,'ninfa')],
+    ['Amostras – ativa', soma(l.filter(r=>r.tipo==='Ativa'),'amostras')],
+    ['Amostras – passiva', soma(l.filter(r=>r.tipo!=='Ativa'),'amostras')],
+    ['Positivas T. cruzi', soma(l,'positivas')],
+    ['Lâminas enviadas à FUNED', soma(l,'laminas')]
+  ];
+  document.getElementById('resumo').innerHTML = itens.map(i=>`<div class="box"><b>${i[1]}</b>${i[0]}</div>`).join('');
+}
+
+function exportar(chave){
+  const lista = db.get(chave), cols = colunas[chave];
+  if(!lista.length){ alert('Sem dados para exportar.'); return; }
+  let csv = cols.map(c=>c[1]).join(';')+'\n';
+  lista.forEach(r=> csv += cols.map(c=>`"${(r[c[0]]??'').toString().replace(/"/g,'""')}"`).join(';')+'\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));
+  a.download = `infochagas_${chave}.csv`; a.click();
+}
+
+salvar('fLocal','localidades');
+salvar('fAtiva','ativa',()=>document.getElementById('detAtiva').classList.add('oculto'));
+salvar('fPassiva','passiva',()=>document.getElementById('detPassiva').classList.remove('oculto'));
+salvar('fLab','laboratorio');
+atualizar();
+</script>
 </body>
 </html>
+O que tem no site
+Painel: totais de imóveis visitados e positivos, notificações do PIT, barbeiros capturados, amostras da vigilância ativa e da passiva, positivas e lâminas enviadas à FUNED. Também exporta tudo para planilha (abre no Excel).
+Localidades: nome, RG da localidade, município, zona e número de imóveis. O sistema não aceita dois RGs iguais.
+Vigilância ativa: data, agente, localidade (escolhida na lista cadastrada), imóvel, se encontrou barbeiro, quantos machos, fêmeas e ninfas, e onde foi encontrado (quarto, sala, cozinha, peridomicílio ou outros).
+Vigilância passiva (PIT): os mesmos campos, mais o posto e o morador que entregou o inseto.
+Laboratório: tipo de vigilância (ativa ou passiva), número de amostras, examinadas, positivas, lâminas enviadas à FUNED e a data do envio.
+Observações
+Nos exemplares, usei macho, fêmea e ninfa, que é a classificação usada nas fichas, já que macho e fêmea já são adultos. Se preferir o campo "adulto", é só trocar o texto Ninfas.
+Os dados ficam guardados só no navegador daquele computador. Se limpar o histórico, eles se perdem, então exporte as planilhas com frequência como cópia de segurança. Para várias equipes usarem os mesmos dados pela internet, seria preciso um servidor com banco de dados.
+
+
+
+
+Pergunte qualquer coisa ao Use AI…
+
